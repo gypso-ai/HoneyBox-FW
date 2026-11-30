@@ -1,20 +1,28 @@
 {
   "schema": 1,
   "channel": "stable",
-  "publishedAt": "2026-11-24T08:42:22Z",
-  "releaseSeq": 18,
-  "tag": "fw-v0.21.1",
-  "notes": "0.21.1: one-shot alarms (tomorrow 7am, arg1 bit7 + validator fix), hour-range alarm off/on/delete, tomorrow/yesterday date query, alarm mutations open the alarm page, voice workout keeps the full 3-2-1 pickup",
+  "publishedAt": "2026-11-30T02:59:00Z",
+  "releaseSeq": 20,
+  "tag": "fw-v0.23.0",
+  "notes": "0.23.0: voice ASSIST_CANCEL (phone stops ASR/LLM), AI glow auto-close, UI-resource OTA recovery window (an unbound watch can re-flash the bundle instead of being bricked), power off / restart, FlashDB NOR source copy + flash guard / KVDB lock hardening, 2mic NREC now high-sound-quality.",
   "app": {
-    "version": "0.21.1",
+    "version": "0.23.0",
     "imageId": "0x2793",
-    "rawSize": 1088032,
-    "sha256": "1c6fc719d2bb968b9918b819ebf3e5858500fe6997f9ce26b700deb5faae8dab",
-    "pkgFile": "app-bank0-0.21.1-1c6fc719.hbfw",
-    "pkgSize": 548016,
-    "pkgSha256": "1af6faf0ae5fb4d3debd71c460ade7e133ec569fea7b59637c08a9fa6bbadea7"
+    "rawSize": 1094648,
+    "sha256": "b345b16e9b011214dda4fb549df716ed53ebae4abca21dbb7bf08cba358496ce",
+    "pkgFile": "app-bank0-0.23.0-b345b16e.hbfw",
+    "pkgSize": 553048,
+    "pkgSha256": "662ef733341164aff1afa584306ff1f1ebdde699130dbe219b4dac9a526077a2"
   },
-  "ui": null,
+  "ui": {
+    "uiBuildId": 26113010,
+    "wtocVersion": 1,
+    "rawSize": 9728032,
+    "sha256": "d9eb7789a8b07b176ea2571f7b6743a1b4cae4876fb8a7fc71f9a8307ea8db9c",
+    "pkgFile": "watch-ui-nor-26113010-d9eb7789.hbfw",
+    "pkgSize": 1908272,
+    "pkgSha256": "edb2d794be2c7d65af4648a738e3aeab19ff714f3bd4858e5f6f8cea999ae17b"
+  },
   "policy": {
     "allowDowngrade": false,
     "minAppVersion": "0.8.22",
