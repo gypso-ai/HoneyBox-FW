@@ -1,18 +1,18 @@
 {
   "schema": 1,
   "channel": "stable",
-  "publishedAt": "2026-11-30T02:59:00Z",
-  "releaseSeq": 20,
-  "tag": "fw-v0.23.0",
-  "notes": "0.23.0: voice ASSIST_CANCEL (phone stops ASR/LLM), AI glow auto-close, UI-resource OTA recovery window (an unbound watch can re-flash the bundle instead of being bricked), power off / restart, FlashDB NOR source copy + flash guard / KVDB lock hardening, 2mic NREC now high-sound-quality.",
+  "publishedAt": "2026-12-04T05:52:33Z",
+  "releaseSeq": 21,
+  "tag": "fw-v0.24.3",
+  "notes": "0.24.3: voice workout stop toggles (stop with nothing running starts one), UI-resource WTOC probing + MPPGTool UserData1 image support, EUID-derived BD_ADDR on every boot.",
   "app": {
-    "version": "0.23.0",
+    "version": "0.24.3",
     "imageId": "0x2793",
-    "rawSize": 1094648,
-    "sha256": "b345b16e9b011214dda4fb549df716ed53ebae4abca21dbb7bf08cba358496ce",
-    "pkgFile": "app-bank0-0.23.0-b345b16e.hbfw",
-    "pkgSize": 553048,
-    "pkgSha256": "662ef733341164aff1afa584306ff1f1ebdde699130dbe219b4dac9a526077a2"
+    "rawSize": 1096224,
+    "sha256": "4a06a785a73c23ea6ebb600a07a04128a888b544d9412add88da323e7d1270b1",
+    "pkgFile": "app-bank0-0.24.3-4a06a785.hbfw",
+    "pkgSize": 553952,
+    "pkgSha256": "96f56cd0a2fe3ab1b1c83fe1c8951aade4cf54957e709f9ea004958518a3e502"
   },
   "ui": {
     "uiBuildId": 26113010,
@@ -21,7 +21,7 @@
     "sha256": "d9eb7789a8b07b176ea2571f7b6743a1b4cae4876fb8a7fc71f9a8307ea8db9c",
     "pkgFile": "watch-ui-nor-26113010-d9eb7789.hbfw",
     "pkgSize": 1908272,
-    "pkgSha256": "edb2d794be2c7d65af4648a738e3aeab19ff714f3bd4858e5f6f8cea999ae17b"
+    "pkgSha256": "1883414e34266134a0d87a89fb89b0f4c92362ecaa0920ddeef74c922268c82f"
   },
   "policy": {
     "allowDowngrade": false,
