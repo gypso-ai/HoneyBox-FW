@@ -1,18 +1,18 @@
 {
   "schema": 1,
   "channel": "stable",
-  "publishedAt": "2026-12-04T05:52:33Z",
-  "releaseSeq": 21,
+  "publishedAt": "2026-12-04T06:36:51Z",
+  "releaseSeq": 22,
   "tag": "fw-v0.24.3",
-  "notes": "0.24.3: voice workout stop toggles (stop with nothing running starts one), UI-resource WTOC probing + MPPGTool UserData1 image support, EUID-derived BD_ADDR on every boot.",
+  "notes": "0.24.3: voice workout stop toggles (stop with nothing running starts one), UI-resource WTOC probing + MPPGTool UserData1 image support, EUID-derived BD_ADDR on every boot; fix: version bump now rebuilds the Rust UI lib so the settings page shows the new version.",
   "app": {
     "version": "0.24.3",
     "imageId": "0x2793",
     "rawSize": 1096224,
-    "sha256": "4a06a785a73c23ea6ebb600a07a04128a888b544d9412add88da323e7d1270b1",
-    "pkgFile": "app-bank0-0.24.3-4a06a785.hbfw",
-    "pkgSize": 553952,
-    "pkgSha256": "96f56cd0a2fe3ab1b1c83fe1c8951aade4cf54957e709f9ea004958518a3e502"
+    "sha256": "f740ebc1ef2801f9b99741c03c6105d8571b2cccf11566af518d086be0319502",
+    "pkgFile": "app-bank0-0.24.3-f740ebc1.hbfw",
+    "pkgSize": 553820,
+    "pkgSha256": "6895307cae3fa9b4160ab5bd3bff8e5f0b630e9890c32d7e3431f04f76825423"
   },
   "ui": {
     "uiBuildId": 26113010,
@@ -21,7 +21,7 @@
     "sha256": "d9eb7789a8b07b176ea2571f7b6743a1b4cae4876fb8a7fc71f9a8307ea8db9c",
     "pkgFile": "watch-ui-nor-26113010-d9eb7789.hbfw",
     "pkgSize": 1908272,
-    "pkgSha256": "1883414e34266134a0d87a89fb89b0f4c92362ecaa0920ddeef74c922268c82f"
+    "pkgSha256": "be525bfd5b289f2fc5d0d7cecac357fcfbf8a0876bf56f95aff980c64efcf3d0"
   },
   "policy": {
     "allowDowngrade": false,
