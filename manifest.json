@@ -1,18 +1,18 @@
 {
   "schema": 1,
   "channel": "stable",
-  "publishedAt": "2026-12-07T03:47:30Z",
-  "releaseSeq": 23,
-  "tag": "fw-v0.24.4",
-  "notes": "0.24.4: fix a stray 'V' left of the clock app title (the plate's own heading slot no longer draws under the live pager title); fix the calendar hero's two-digit day spilling past the card's left edge (flex layout like the web: day from the padding, text column after it).",
+  "publishedAt": "2026-12-07T07:28:38Z",
+  "releaseSeq": 25,
+  "tag": "fw-v0.24.5",
+  "notes": "0.24.5: restore the asynchronous panel path (PANEL_SYNC_HONEYGUI 0).\n\npanel_send_async() no longer drains each 20-row window before returning, so the\nCPU compose of the next section overlaps the QSPI transfer again. Same page\n(music) measured on COM4: wire wait 11.2 ms -> 2.6 ms per frame, avg frame\n25.0 ms -> 16.6 ms, min 11.9 ms, back to ~20 fps. No panel IRQ timeouts and no\nfaults. Nothing else changed; the UI resource bundle is unchanged\n(uiBuildId 26113010).",
   "app": {
-    "version": "0.24.4",
+    "version": "0.24.5",
     "imageId": "0x2793",
-    "rawSize": 1096296,
-    "sha256": "07ff4daaef77f410390082307c8607e5d58ef44c8db8a1af39f4ee9becc4786e",
-    "pkgFile": "app-bank0-0.24.4-07ff4daa.hbfw",
-    "pkgSize": 554100,
-    "pkgSha256": "aa98ddf54c93e26e7d0e696211f147ac0145086635e2ad554d5b361a2c5269cb"
+    "rawSize": 1096288,
+    "sha256": "659f3e8c2360bc345c28b499285fe4b3a1e40481bd1f602a78f6f008d97ca943",
+    "pkgFile": "app-bank0-0.24.5-659f3e8c.hbfw",
+    "pkgSize": 554000,
+    "pkgSha256": "25a81674b3492b367a8c651a49f14b18df1ea47383752356322d7917a7b4b14c"
   },
   "ui": {
     "uiBuildId": 26113010,
@@ -21,7 +21,7 @@
     "sha256": "d9eb7789a8b07b176ea2571f7b6743a1b4cae4876fb8a7fc71f9a8307ea8db9c",
     "pkgFile": "watch-ui-nor-26113010-d9eb7789.hbfw",
     "pkgSize": 1908272,
-    "pkgSha256": "09f3ab086b8bc640a35396f2f4898813e591d25bbc7c69cbb07290c4326803e4"
+    "pkgSha256": "a001cbcd246059f74773cd1ad2457dbd44b51e95b57922c354adb5174d9dd541"
   },
   "policy": {
     "allowDowngrade": false,
