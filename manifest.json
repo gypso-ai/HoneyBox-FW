@@ -1,20 +1,28 @@
 {
   "schema": 1,
   "channel": "stable",
-  "publishedAt": "2026-12-07T12:32:59Z",
-  "releaseSeq": 28,
+  "publishedAt": "2026-12-07T12:40:20Z",
+  "releaseSeq": 29,
   "tag": "fw-v0.24.8",
   "notes": "0.24.8: the battery icon turns green (charging) while the charger is plugged in.\n\nThe board charges through an external charger IC, so the SoC's own charger state\nmachine never left END and the watch always reported \"on battery\". The firmware now\nalso reads the 5 V adapter detect: with the adapter in, the status bar and launcher\nbattery icons show charging, and plugging in or out updates them immediately.\nThe UI resource bundle is unchanged (uiBuildId 26113010).",
   "app": {
     "version": "0.24.8",
     "imageId": "0x2793",
-    "rawSize": 1097224,
-    "sha256": "1d6940aefa747fede98f6bb8ab88b4dac506e310ec3b1f66aa9f2c0d4b2fa19f",
-    "pkgFile": "app-bank0-0.24.8-1d6940ae.hbfw",
-    "pkgSize": 554652,
-    "pkgSha256": "ad0e9a859f5e477a9d3cb954feca4ed28ae25c1bf1148b6b69d5530a2fbc5496"
+    "rawSize": 1098012,
+    "sha256": "7c6c2673fb56f656c5ffa30b8f314dbbd13334544031a83f97115bb46b08c3ee",
+    "pkgFile": "app-bank0-0.24.8-7c6c2673.hbfw",
+    "pkgSize": 555232,
+    "pkgSha256": "866385623a7903d22d8922697de88ece213f6143b71cec836037012570b5575c"
   },
-  "ui": null,
+  "ui": {
+    "uiBuildId": 26113010,
+    "wtocVersion": 1,
+    "rawSize": 9728032,
+    "sha256": "d9eb7789a8b07b176ea2571f7b6743a1b4cae4876fb8a7fc71f9a8307ea8db9c",
+    "pkgFile": "watch-ui-nor-26113010-d9eb7789.hbfw",
+    "pkgSize": 1908272,
+    "pkgSha256": "6dd2c7931ecca21b2ac1cee922280880670ee96449db64d21382e7f036b18337"
+  },
   "policy": {
     "allowDowngrade": false,
     "minAppVersion": "0.8.22",
