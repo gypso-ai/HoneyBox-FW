@@ -1,18 +1,18 @@
 {
   "schema": 1,
   "channel": "stable",
-  "publishedAt": "2026-12-04T06:36:51Z",
-  "releaseSeq": 22,
-  "tag": "fw-v0.24.3",
-  "notes": "0.24.3: voice workout stop toggles (stop with nothing running starts one), UI-resource WTOC probing + MPPGTool UserData1 image support, EUID-derived BD_ADDR on every boot; fix: version bump now rebuilds the Rust UI lib so the settings page shows the new version.",
+  "publishedAt": "2026-12-07T03:47:30Z",
+  "releaseSeq": 23,
+  "tag": "fw-v0.24.4",
+  "notes": "0.24.4: fix a stray 'V' left of the clock app title (the plate's own heading slot no longer draws under the live pager title); fix the calendar hero's two-digit day spilling past the card's left edge (flex layout like the web: day from the padding, text column after it).",
   "app": {
-    "version": "0.24.3",
+    "version": "0.24.4",
     "imageId": "0x2793",
-    "rawSize": 1096224,
-    "sha256": "f740ebc1ef2801f9b99741c03c6105d8571b2cccf11566af518d086be0319502",
-    "pkgFile": "app-bank0-0.24.3-f740ebc1.hbfw",
-    "pkgSize": 553820,
-    "pkgSha256": "6895307cae3fa9b4160ab5bd3bff8e5f0b630e9890c32d7e3431f04f76825423"
+    "rawSize": 1096296,
+    "sha256": "07ff4daaef77f410390082307c8607e5d58ef44c8db8a1af39f4ee9becc4786e",
+    "pkgFile": "app-bank0-0.24.4-07ff4daa.hbfw",
+    "pkgSize": 554100,
+    "pkgSha256": "aa98ddf54c93e26e7d0e696211f147ac0145086635e2ad554d5b361a2c5269cb"
   },
   "ui": {
     "uiBuildId": 26113010,
@@ -21,7 +21,7 @@
     "sha256": "d9eb7789a8b07b176ea2571f7b6743a1b4cae4876fb8a7fc71f9a8307ea8db9c",
     "pkgFile": "watch-ui-nor-26113010-d9eb7789.hbfw",
     "pkgSize": 1908272,
-    "pkgSha256": "be525bfd5b289f2fc5d0d7cecac357fcfbf8a0876bf56f95aff980c64efcf3d0"
+    "pkgSha256": "09f3ab086b8bc640a35396f2f4898813e591d25bbc7c69cbb07290c4326803e4"
   },
   "policy": {
     "allowDowngrade": false,
