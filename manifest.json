@@ -1,28 +1,20 @@
 {
   "schema": 1,
   "channel": "stable",
-  "publishedAt": "2026-12-07T11:30:36Z",
-  "releaseSeq": 27,
-  "tag": "fw-v0.24.7",
-  "notes": "0.24.7: a crown press no longer cancels a voice command the phone is still recognising.\n\nUser QC (two users, 86 takes, all received complete with no gaps) showed correctly\nrecognised commands such as \"start a run\" and \"set an alarm for seven o'clock P.m.\ntomorrow\" doing nothing: after the 6.5 s auto-stop the AI pill still said \"listening\",\nusers pressed the crown to say \"done\", and the press sent ASSIST_CANCEL ~0.5 s later,\nso the phone dropped the result. Now a press while listening ends the recording, a\npress while the phone recognises is ignored and the pill shows \"recognising\", and only\nthe pill's close key cancels. Leaving the assistant page no longer cancels either.\nThe UI resource bundle is unchanged (uiBuildId 26113010).",
+  "publishedAt": "2026-12-07T12:32:59Z",
+  "releaseSeq": 28,
+  "tag": "fw-v0.24.8",
+  "notes": "0.24.8: the battery icon turns green (charging) while the charger is plugged in.\n\nThe board charges through an external charger IC, so the SoC's own charger state\nmachine never left END and the watch always reported \"on battery\". The firmware now\nalso reads the 5 V adapter detect: with the adapter in, the status bar and launcher\nbattery icons show charging, and plugging in or out updates them immediately.\nThe UI resource bundle is unchanged (uiBuildId 26113010).",
   "app": {
-    "version": "0.24.7",
+    "version": "0.24.8",
     "imageId": "0x2793",
     "rawSize": 1097224,
     "sha256": "1d6940aefa747fede98f6bb8ab88b4dac506e310ec3b1f66aa9f2c0d4b2fa19f",
-    "pkgFile": "app-bank0-0.24.7-1d6940ae.hbfw",
+    "pkgFile": "app-bank0-0.24.8-1d6940ae.hbfw",
     "pkgSize": 554652,
-    "pkgSha256": "5dfdfa5bc2ae0ff1adf936cd0f990431f479a2237c5631e19bab8f9108fd58c1"
+    "pkgSha256": "ad0e9a859f5e477a9d3cb954feca4ed28ae25c1bf1148b6b69d5530a2fbc5496"
   },
-  "ui": {
-    "uiBuildId": 26113010,
-    "wtocVersion": 1,
-    "rawSize": 9728032,
-    "sha256": "d9eb7789a8b07b176ea2571f7b6743a1b4cae4876fb8a7fc71f9a8307ea8db9c",
-    "pkgFile": "watch-ui-nor-26113010-d9eb7789.hbfw",
-    "pkgSize": 1908272,
-    "pkgSha256": "df2cdb2f508d0f779cc84ff8d1a9ecb27de8aa8eb7c1ae9a76fd692269512feb"
-  },
+  "ui": null,
   "policy": {
     "allowDowngrade": false,
     "minAppVersion": "0.8.22",
