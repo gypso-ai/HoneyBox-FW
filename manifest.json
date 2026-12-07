@@ -1,18 +1,18 @@
 {
   "schema": 1,
   "channel": "stable",
-  "publishedAt": "2026-12-07T07:28:38Z",
-  "releaseSeq": 25,
-  "tag": "fw-v0.24.5",
-  "notes": "0.24.5: restore the asynchronous panel path (PANEL_SYNC_HONEYGUI 0).\n\npanel_send_async() no longer drains each 20-row window before returning, so the\nCPU compose of the next section overlaps the QSPI transfer again. Same page\n(music) measured on COM4: wire wait 11.2 ms -> 2.6 ms per frame, avg frame\n25.0 ms -> 16.6 ms, min 11.9 ms, back to ~20 fps. No panel IRQ timeouts and no\nfaults. Nothing else changed; the UI resource bundle is unchanged\n(uiBuildId 26113010).",
+  "publishedAt": "2026-12-07T09:43:23Z",
+  "releaseSeq": 26,
+  "tag": "fw-v0.24.6",
+  "notes": "﻿0.24.6: voice \"stop the workout\" with no workout running now just opens the workout app.\n\nBefore, WA_WORKOUT_STOP with nothing running was treated as a start (3-2-1 countdown),\nbecause ASR often mishears start / stop. Now the watch only opens the workout app and\nlets the user pick. A running workout is still ended as before. The UI resource bundle\nis unchanged (uiBuildId 26113010).",
   "app": {
-    "version": "0.24.5",
+    "version": "0.24.6",
     "imageId": "0x2793",
-    "rawSize": 1096288,
-    "sha256": "659f3e8c2360bc345c28b499285fe4b3a1e40481bd1f602a78f6f008d97ca943",
-    "pkgFile": "app-bank0-0.24.5-659f3e8c.hbfw",
-    "pkgSize": 554000,
-    "pkgSha256": "25a81674b3492b367a8c651a49f14b18df1ea47383752356322d7917a7b4b14c"
+    "rawSize": 1096276,
+    "sha256": "26d7ef9a52ebee5bf5fddb0db7681ad88bd4f403a3fd7d792123f237d4414520",
+    "pkgFile": "app-bank0-0.24.6-26d7ef9a.hbfw",
+    "pkgSize": 553972,
+    "pkgSha256": "69d0cd89c99f69c5665bc7a9d91d10e0791a5d49d1090b1345792fc305968db0"
   },
   "ui": {
     "uiBuildId": 26113010,
@@ -21,7 +21,7 @@
     "sha256": "d9eb7789a8b07b176ea2571f7b6743a1b4cae4876fb8a7fc71f9a8307ea8db9c",
     "pkgFile": "watch-ui-nor-26113010-d9eb7789.hbfw",
     "pkgSize": 1908272,
-    "pkgSha256": "a001cbcd246059f74773cd1ad2457dbd44b51e95b57922c354adb5174d9dd541"
+    "pkgSha256": "7a91c2f091014de2d53e33301e28f863e79c386a6fde8c6d592671d30949894c"
   },
   "policy": {
     "allowDowngrade": false,
