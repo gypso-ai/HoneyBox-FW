@@ -1,18 +1,18 @@
 {
   "schema": 1,
   "channel": "stable",
-  "publishedAt": "2026-12-07T09:43:23Z",
-  "releaseSeq": 26,
-  "tag": "fw-v0.24.6",
-  "notes": "﻿0.24.6: voice \"stop the workout\" with no workout running now just opens the workout app.\n\nBefore, WA_WORKOUT_STOP with nothing running was treated as a start (3-2-1 countdown),\nbecause ASR often mishears start / stop. Now the watch only opens the workout app and\nlets the user pick. A running workout is still ended as before. The UI resource bundle\nis unchanged (uiBuildId 26113010).",
+  "publishedAt": "2026-12-07T11:30:36Z",
+  "releaseSeq": 27,
+  "tag": "fw-v0.24.7",
+  "notes": "0.24.7: a crown press no longer cancels a voice command the phone is still recognising.\n\nUser QC (two users, 86 takes, all received complete with no gaps) showed correctly\nrecognised commands such as \"start a run\" and \"set an alarm for seven o'clock P.m.\ntomorrow\" doing nothing: after the 6.5 s auto-stop the AI pill still said \"listening\",\nusers pressed the crown to say \"done\", and the press sent ASSIST_CANCEL ~0.5 s later,\nso the phone dropped the result. Now a press while listening ends the recording, a\npress while the phone recognises is ignored and the pill shows \"recognising\", and only\nthe pill's close key cancels. Leaving the assistant page no longer cancels either.\nThe UI resource bundle is unchanged (uiBuildId 26113010).",
   "app": {
-    "version": "0.24.6",
+    "version": "0.24.7",
     "imageId": "0x2793",
-    "rawSize": 1096276,
-    "sha256": "26d7ef9a52ebee5bf5fddb0db7681ad88bd4f403a3fd7d792123f237d4414520",
-    "pkgFile": "app-bank0-0.24.6-26d7ef9a.hbfw",
-    "pkgSize": 553972,
-    "pkgSha256": "69d0cd89c99f69c5665bc7a9d91d10e0791a5d49d1090b1345792fc305968db0"
+    "rawSize": 1097224,
+    "sha256": "1d6940aefa747fede98f6bb8ab88b4dac506e310ec3b1f66aa9f2c0d4b2fa19f",
+    "pkgFile": "app-bank0-0.24.7-1d6940ae.hbfw",
+    "pkgSize": 554652,
+    "pkgSha256": "5dfdfa5bc2ae0ff1adf936cd0f990431f479a2237c5631e19bab8f9108fd58c1"
   },
   "ui": {
     "uiBuildId": 26113010,
@@ -21,7 +21,7 @@
     "sha256": "d9eb7789a8b07b176ea2571f7b6743a1b4cae4876fb8a7fc71f9a8307ea8db9c",
     "pkgFile": "watch-ui-nor-26113010-d9eb7789.hbfw",
     "pkgSize": 1908272,
-    "pkgSha256": "7a91c2f091014de2d53e33301e28f863e79c386a6fde8c6d592671d30949894c"
+    "pkgSha256": "df2cdb2f508d0f779cc84ff8d1a9ecb27de8aa8eb7c1ae9a76fd692269512feb"
   },
   "policy": {
     "allowDowngrade": false,
