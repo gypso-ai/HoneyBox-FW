@@ -1,18 +1,18 @@
 {
   "schema": 1,
   "channel": "stable",
-  "publishedAt": "2026-12-09T07:29:01Z",
-  "releaseSeq": 30,
-  "tag": "fw-v0.25.0",
-  "notes": "0.25.0: offline wake word \"hi_realtek\".\n\nThe watch now listens for \"hi_realtek\" on its own: app_kws runs the BB2U static AOT\nmodel over a 16 kHz mono MIC stream, the mel frontend emits a frame every 30 ms and\nthree consecutive frames above threshold trigger the wake. A wake has the same effect\nas a long press of the crown - the voice assistant pill opens and the MIC take starts.\n\nModel weights stay in Flash .rodata (aimodel_sections.ld) while the arena, frontend\nheap and ring live in UI PSRAM, so the feature costs no internal FLASH. The resident\nlisten track yields to the assistant take, A2DP, calls and UI sounds, and reopens 1.5 s\nafter the audio path goes idle.\n\nKnown issues: on a single-mic board the record route still measures a low capture level\n(peak ~300 LSB), and a link that has not negotiated MTU 247 makes every 0x13 stream\nframe report sent=0. Wake-word listening also raises render time from ~20 ms to\n24..71 ms per frame, so the analog face drops to about 17 fps.\n\nThe UI resource bundle is unchanged.",
+  "publishedAt": "2026-12-09T10:06:05Z",
+  "releaseSeq": 31,
+  "tag": "fw-v0.25.1",
+  "notes": "0.25.1: offline wake word \"hi_realtek\" recognition improved.\n\nThe KWS model archive is replaced with the BB2U KWS AOT SDK update1209 build\n(SHA-256 d9554e426bcc12a45e85e595c76822bf5fc163a68a35ed4926ac59e7fddc8324),\nwhich retunes the recogniser. The exported runtime API and resource\nrequirements are unchanged: identical symbol set, identical .aimodel.weights /\n.aimodel.persistent sizes, one extra 8-byte instruction in aimodel_init. The\nPSRAM arena layout and the mel frontend (libkws_feature_cm55.a) stay as they\nwere.\n\nThe UI resource bundle is unchanged.",
   "app": {
-    "version": "0.25.0",
+    "version": "0.25.1",
     "imageId": "0x2793",
-    "rawSize": 1180432,
-    "sha256": "f9f4ce564aab687f3d2a9b9ce2759b3078d3e11adffaf7a189000beb71ab0f69",
-    "pkgFile": "app-bank0-0.25.0-f9f4ce56.hbfw",
-    "pkgSize": 609232,
-    "pkgSha256": "bf2db7a9d3fd0af237f68433b0845d473c61d212d64488e1ccdee75935e5684d"
+    "rawSize": 1181088,
+    "sha256": "b045a9095207be533e13ec3c21cb07ad0e40e2adac2771c99df1d049c2d5c564",
+    "pkgFile": "app-bank0-0.25.1-b045a909.hbfw",
+    "pkgSize": 609660,
+    "pkgSha256": "07cd34a2550b9112f2ad42b65ffdb9d7e8979ab3c9957eb1cb1030974fb6431b"
   },
   "ui": null,
   "policy": {
