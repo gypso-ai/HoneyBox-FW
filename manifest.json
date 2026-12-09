@@ -1,28 +1,20 @@
 {
   "schema": 1,
   "channel": "stable",
-  "publishedAt": "2026-12-07T12:40:20Z",
-  "releaseSeq": 29,
-  "tag": "fw-v0.24.8",
-  "notes": "0.24.8: the battery icon turns green (charging) while the charger is plugged in.\n\nThe board charges through an external charger IC, so the SoC's own charger state\nmachine never left END and the watch always reported \"on battery\". The firmware now\nalso reads the 5 V adapter detect: with the adapter in, the status bar and launcher\nbattery icons show charging, and plugging in or out updates them immediately.\nThe UI resource bundle is unchanged (uiBuildId 26113010).",
+  "publishedAt": "2026-12-09T07:29:01Z",
+  "releaseSeq": 30,
+  "tag": "fw-v0.25.0",
+  "notes": "0.25.0: offline wake word \"hi_realtek\".\n\nThe watch now listens for \"hi_realtek\" on its own: app_kws runs the BB2U static AOT\nmodel over a 16 kHz mono MIC stream, the mel frontend emits a frame every 30 ms and\nthree consecutive frames above threshold trigger the wake. A wake has the same effect\nas a long press of the crown - the voice assistant pill opens and the MIC take starts.\n\nModel weights stay in Flash .rodata (aimodel_sections.ld) while the arena, frontend\nheap and ring live in UI PSRAM, so the feature costs no internal FLASH. The resident\nlisten track yields to the assistant take, A2DP, calls and UI sounds, and reopens 1.5 s\nafter the audio path goes idle.\n\nKnown issues: on a single-mic board the record route still measures a low capture level\n(peak ~300 LSB), and a link that has not negotiated MTU 247 makes every 0x13 stream\nframe report sent=0. Wake-word listening also raises render time from ~20 ms to\n24..71 ms per frame, so the analog face drops to about 17 fps.\n\nThe UI resource bundle is unchanged.",
   "app": {
-    "version": "0.24.8",
+    "version": "0.25.0",
     "imageId": "0x2793",
-    "rawSize": 1098012,
-    "sha256": "7c6c2673fb56f656c5ffa30b8f314dbbd13334544031a83f97115bb46b08c3ee",
-    "pkgFile": "app-bank0-0.24.8-7c6c2673.hbfw",
-    "pkgSize": 555232,
-    "pkgSha256": "866385623a7903d22d8922697de88ece213f6143b71cec836037012570b5575c"
+    "rawSize": 1180432,
+    "sha256": "f9f4ce564aab687f3d2a9b9ce2759b3078d3e11adffaf7a189000beb71ab0f69",
+    "pkgFile": "app-bank0-0.25.0-f9f4ce56.hbfw",
+    "pkgSize": 609232,
+    "pkgSha256": "bf2db7a9d3fd0af237f68433b0845d473c61d212d64488e1ccdee75935e5684d"
   },
-  "ui": {
-    "uiBuildId": 26113010,
-    "wtocVersion": 1,
-    "rawSize": 9728032,
-    "sha256": "d9eb7789a8b07b176ea2571f7b6743a1b4cae4876fb8a7fc71f9a8307ea8db9c",
-    "pkgFile": "watch-ui-nor-26113010-d9eb7789.hbfw",
-    "pkgSize": 1908272,
-    "pkgSha256": "6dd2c7931ecca21b2ac1cee922280880670ee96449db64d21382e7f036b18337"
-  },
+  "ui": null,
   "policy": {
     "allowDowngrade": false,
     "minAppVersion": "0.8.22",
