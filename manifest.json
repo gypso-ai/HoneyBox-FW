@@ -1,18 +1,18 @@
 {
   "schema": 1,
   "channel": "stable",
-  "publishedAt": "2026-12-09T10:06:05Z",
-  "releaseSeq": 31,
-  "tag": "fw-v0.25.1",
-  "notes": "0.25.1: offline wake word \"hi_realtek\" recognition improved.\n\nThe KWS model archive is replaced with the BB2U KWS AOT SDK update1209 build\n(SHA-256 d9554e426bcc12a45e85e595c76822bf5fc163a68a35ed4926ac59e7fddc8324),\nwhich retunes the recogniser. The exported runtime API and resource\nrequirements are unchanged: identical symbol set, identical .aimodel.weights /\n.aimodel.persistent sizes, one extra 8-byte instruction in aimodel_init. The\nPSRAM arena layout and the mel frontend (libkws_feature_cm55.a) stay as they\nwere.\n\nThe UI resource bundle is unchanged.",
+  "publishedAt": "2026-12-09T10:45:09Z",
+  "releaseSeq": 32,
+  "tag": "fw-v0.25.2",
+  "notes": "0.25.2: the voice assistant stops recording on its own when you finish speaking.\n\nNo need to tap the speak key again or wait for the 6.5 s limit: once speech has\nbeen heard, 0.7 s of quiet ends the take and the command goes to the phone right\naway (the same STREAM_END path as a tap, so the phone app needs no update).\nThe detector runs on the watch (energy end-of-speech with an adaptive noise\nfloor), tuned on 535 real watch recordings, including the low single-mic level:\nno command was cut short and the take ends a median 0.8 s after the last word.\nIn a loud crowd it may not see the pause, and the 6.5 s limit still applies.\n\nAlso carries the 0.25.1 wake word model refresh. The UI resource bundle is\nunchanged.",
   "app": {
-    "version": "0.25.1",
+    "version": "0.25.2",
     "imageId": "0x2793",
     "rawSize": 1181088,
-    "sha256": "b045a9095207be533e13ec3c21cb07ad0e40e2adac2771c99df1d049c2d5c564",
-    "pkgFile": "app-bank0-0.25.1-b045a909.hbfw",
-    "pkgSize": 609660,
-    "pkgSha256": "07cd34a2550b9112f2ad42b65ffdb9d7e8979ab3c9957eb1cb1030974fb6431b"
+    "sha256": "dfea044d3d9061e7c4c46184dc76034445576cd63db259668237c6578339a79c",
+    "pkgFile": "app-bank0-0.25.2-dfea044d.hbfw",
+    "pkgSize": 609676,
+    "pkgSha256": "27edefc9febbba705515e0316a5999761673396e1c9326da7edab9777e147df3"
   },
   "ui": null,
   "policy": {
