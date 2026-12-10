@@ -1,18 +1,18 @@
 {
   "schema": 1,
   "channel": "stable",
-  "publishedAt": "2026-12-09T10:45:09Z",
-  "releaseSeq": 32,
-  "tag": "fw-v0.25.2",
-  "notes": "0.25.2: the voice assistant stops recording on its own when you finish speaking.\n\nNo need to tap the speak key again or wait for the 6.5 s limit: once speech has\nbeen heard, 0.7 s of quiet ends the take and the command goes to the phone right\naway (the same STREAM_END path as a tap, so the phone app needs no update).\nThe detector runs on the watch (energy end-of-speech with an adaptive noise\nfloor), tuned on 535 real watch recordings, including the low single-mic level:\nno command was cut short and the take ends a median 0.8 s after the last word.\nIn a loud crowd it may not see the pause, and the 6.5 s limit still applies.\n\nAlso carries the 0.25.1 wake word model refresh. The UI resource bundle is\nunchanged.",
+  "publishedAt": "2026-12-10T06:09:12Z",
+  "releaseSeq": 33,
+  "tag": "fw-v0.25.3",
+  "notes": "0.25.3: the screen heals itself from the black vertical stripes.\n\nAfter hours on the laser glass face with the voice assistant waking over and\nover, the display could end up with evenly spaced black vertical stripes on\nevery screen, and only a restart cleared them. Now, each time the screen goes\ndark, the watch re-runs the full display bring-up if the last one is at least\n5 minutes old. It happens while the screen is already black, so you never see\nit and waking the screen is just as fast; if the stripes ever appear they are\ngone by the next wrist raise.\n\nThe UI resource bundle is unchanged.",
   "app": {
-    "version": "0.25.2",
+    "version": "0.25.3",
     "imageId": "0x2793",
-    "rawSize": 1181088,
-    "sha256": "dfea044d3d9061e7c4c46184dc76034445576cd63db259668237c6578339a79c",
-    "pkgFile": "app-bank0-0.25.2-dfea044d.hbfw",
-    "pkgSize": 609676,
-    "pkgSha256": "27edefc9febbba705515e0316a5999761673396e1c9326da7edab9777e147df3"
+    "rawSize": 1181360,
+    "sha256": "52149587150059d7afb36cac01e0dd4fa018bfd2a056955fe670f0c250eda1d3",
+    "pkgFile": "app-bank0-0.25.3-52149587.hbfw",
+    "pkgSize": 609948,
+    "pkgSha256": "821fbeaa69fec0244cf12fee3efc92341246ee779b2263238fc11ccdd7fd04fe"
   },
   "ui": null,
   "policy": {
