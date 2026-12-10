@@ -1,18 +1,18 @@
 {
   "schema": 1,
   "channel": "stable",
-  "publishedAt": "2026-12-10T06:09:12Z",
-  "releaseSeq": 33,
-  "tag": "fw-v0.25.3",
-  "notes": "0.25.3: the screen heals itself from the black vertical stripes.\n\nAfter hours on the laser glass face with the voice assistant waking over and\nover, the display could end up with evenly spaced black vertical stripes on\nevery screen, and only a restart cleared them. Now, each time the screen goes\ndark, the watch re-runs the full display bring-up if the last one is at least\n5 minutes old. It happens while the screen is already black, so you never see\nit and waking the screen is just as fast; if the stripes ever appear they are\ngone by the next wrist raise.\n\nThe UI resource bundle is unchanged.",
+  "publishedAt": "2026-12-10T08:03:10Z",
+  "releaseSeq": 34,
+  "tag": "fw-v0.25.4",
+  "notes": "0.25.4: new wake-word engine for \"Hi Realtek\".\n\nThe offline wake word now runs on the Hi Realtek DS-TCN keyword library\ninstead of the previous BB2U AOT model. Say \"Hi Realtek\" while the watch is\nidle and the voice assistant opens as before; nothing changes in how you use\nit.\n\nThe UI resource bundle is unchanged.",
   "app": {
-    "version": "0.25.3",
+    "version": "0.25.4",
     "imageId": "0x2793",
-    "rawSize": 1181360,
-    "sha256": "52149587150059d7afb36cac01e0dd4fa018bfd2a056955fe670f0c250eda1d3",
-    "pkgFile": "app-bank0-0.25.3-52149587.hbfw",
-    "pkgSize": 609948,
-    "pkgSha256": "821fbeaa69fec0244cf12fee3efc92341246ee779b2263238fc11ccdd7fd04fe"
+    "rawSize": 1203028,
+    "sha256": "0f71383143c0066280a5f7db57baaa1baed99a6b37d278d9dcbecb58f1ae1b7e",
+    "pkgFile": "app-bank0-0.25.4-0f713831.hbfw",
+    "pkgSize": 647340,
+    "pkgSha256": "cc4bd9027969c5bf6b00f9d172ff28cad956395311241152174ffd4b9f57505c"
   },
   "ui": null,
   "policy": {
