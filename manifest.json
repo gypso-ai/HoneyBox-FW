@@ -1,18 +1,18 @@
 {
   "schema": 1,
   "channel": "stable",
-  "publishedAt": "2026-12-10T08:03:10Z",
-  "releaseSeq": 34,
-  "tag": "fw-v0.25.4",
-  "notes": "0.25.4: new wake-word engine for \"Hi Realtek\".\n\nThe offline wake word now runs on the Hi Realtek DS-TCN keyword library\ninstead of the previous BB2U AOT model. Say \"Hi Realtek\" while the watch is\nidle and the voice assistant opens as before; nothing changes in how you use\nit.\n\nThe UI resource bundle is unchanged.",
+  "publishedAt": "2026-12-10T10:21:06Z",
+  "releaseSeq": 35,
+  "tag": "fw-v0.25.5",
+  "notes": "0.25.5: \"Hi Realtek\" wakes the watch reliably again.\n\nRight after a voice assistant session, the wake word could miss because the\nscreen animation left too little time for listening. The wake-word listener\nnow shares the processor fairly with the screen, so saying \"Hi Realtek\" works\nright after the assistant closes, too.\n\nThe UI resource bundle is unchanged.",
   "app": {
-    "version": "0.25.4",
+    "version": "0.25.5",
     "imageId": "0x2793",
-    "rawSize": 1203028,
-    "sha256": "0f71383143c0066280a5f7db57baaa1baed99a6b37d278d9dcbecb58f1ae1b7e",
-    "pkgFile": "app-bank0-0.25.4-0f713831.hbfw",
-    "pkgSize": 647340,
-    "pkgSha256": "cc4bd9027969c5bf6b00f9d172ff28cad956395311241152174ffd4b9f57505c"
+    "rawSize": 1203404,
+    "sha256": "bd70df63bfd2527e3077e14f5fb5d0d79f3f51791f6da681cbc441f89c84e2e1",
+    "pkgFile": "app-bank0-0.25.5-bd70df63.hbfw",
+    "pkgSize": 647600,
+    "pkgSha256": "bf501847dbb173ae77167a454699025359f00ecf4dfe324270bbeb56ce3a4588"
   },
   "ui": null,
   "policy": {
