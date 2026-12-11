@@ -1,18 +1,18 @@
 {
   "schema": 1,
   "channel": "stable",
-  "publishedAt": "2026-12-11T05:57:59Z",
-  "releaseSeq": 43,
-  "tag": "fw-v0.25.9",
-  "notes": "0.25.9: the wake word comes back quickly after a cue tone.\n\nAfter a voice command that plays a confirmation tone, the offline wake word used\nto stay deaf for about 8 seconds. The cue tone and the wake word cannot use the\naudio path at the same time, and the tone track kept a 4 s silent tail before\nletting go. Now, while the wake word is enabled, a single cue tone (chime,\nworkout countdown du / di) is released 1.2 s after it starts and the wake word\nre-arms 500 ms later; wheel clicks and dial tones take 1.5 s. A2DP and the\nrecovery after a recording stay at 1.5 s. The resume is also scheduled at the\nexact hold-off deadline instead of on the next 1 s poll.\n\nThe UI resource bundle is unchanged.",
+  "publishedAt": "2026-12-11T06:53:01Z",
+  "releaseSeq": 44,
+  "tag": "fw-v0.25.10",
+  "notes": "0.25.10: the wake word comes back sooner after starting a workout.\n\nStarting a workout by voice still plays the 3-2-1 countdown, but the tone of\nthe last beat used to keep the audio path busy for the full 1.2 s that the\nfirst three beats need in order to stay on one warm stream. The final beat has\nno beat after it, so it now closes as soon as it has really been heard.\n\nThe wake word comes back about 0.7 s sooner: roughly 4.0 s after the voice\ncommand instead of 4.7 s.\n\nEverything else is unchanged, including the UI resource bundle.",
   "app": {
-    "version": "0.25.9",
+    "version": "0.25.10",
     "imageId": "0x2793",
-    "rawSize": 1204912,
-    "sha256": "d303894f8ce9bba2ef71a1319d3fc0ef6cad69f2b52e74fc8e8409678da5e7d4",
-    "pkgFile": "app-bank0-0.25.9-d303894f.hbfw",
-    "pkgSize": 648560,
-    "pkgSha256": "b4792a885b7199f878570baa1308d6aec64d936d60d2fc3e8003b826ea4e1bab"
+    "rawSize": 1205000,
+    "sha256": "de5c8e5c0ae738b06f6c4b2c851d09717a389848789a520a28da81ce1a66bee6",
+    "pkgFile": "app-bank0-0.25.10-de5c8e5c.hbfw",
+    "pkgSize": 648544,
+    "pkgSha256": "398fe8b9bb1399ce2599fb19bb29485cf8e010278ebfc0cc32d1c27e57073204"
   },
   "ui": null,
   "policy": {
