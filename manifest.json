@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "channel": "stable",
-  "publishedAt": "2026-12-11T05:40:58Z",
-  "releaseSeq": 39,
+  "publishedAt": "2026-12-11T05:44:09Z",
+  "releaseSeq": 41,
   "tag": "fw-v0.25.9",
-  "notes": "﻿0.25.9: the wake word comes back quickly after a cue tone.\n\nAfter a voice command that plays a confirmation tone, the offline wake word used\nto stay deaf for about 8 seconds. The cue tone and the wake word cannot use the\naudio path at the same time, and the tone track kept a 4 s silent tail before\nletting go. Now, while the wake word is enabled, a single cue tone (chime,\nworkout countdown du / di) is released 1.2 s after it starts and the wake word\nre-arms 500 ms later; wheel clicks and dial tones take 1.5 s. A2DP and the\nrecovery after a recording stay at 1.5 s. The resume is also scheduled at the\nexact hold-off deadline instead of on the next 1 s poll.\n\nThe UI resource bundle is unchanged.",
+  "notes": "0.25.9: the wake word comes back quickly after a cue tone.\n\nAfter a voice command that plays a confirmation tone, the offline wake word used\nto stay deaf for about 8 seconds. The cue tone and the wake word cannot use the\naudio path at the same time, and the tone track kept a 4 s silent tail before\nletting go. Now, while the wake word is enabled, a single cue tone (chime,\nworkout countdown du / di) is released 1.2 s after it starts and the wake word\nre-arms 500 ms later; wheel clicks and dial tones take 1.5 s. A2DP and the\nrecovery after a recording stay at 1.5 s. The resume is also scheduled at the\nexact hold-off deadline instead of on the next 1 s poll.\n\nThe UI resource bundle is unchanged.",
   "app": {
     "version": "0.25.9",
     "imageId": "0x2793",
@@ -12,17 +12,9 @@
     "sha256": "1f99937e31b94ea56d7df035ff29b31731fd6a41859b406bc20b172bb531ce6d",
     "pkgFile": "app-bank0-0.25.9-1f99937e.hbfw",
     "pkgSize": 648372,
-    "pkgSha256": "72a5b5a5bed6b49e99167e255a282aeb552f14d59a389f478c728a330b8ecda1"
+    "pkgSha256": "87985bf7f06a555d48a533401f2c0f74e565f1ddb442aac8d9f5e6b364c1a9b0"
   },
-  "ui": {
-    "uiBuildId": 26121113,
-    "wtocVersion": 1,
-    "rawSize": 9728032,
-    "sha256": "d9eb7789a8b07b176ea2571f7b6743a1b4cae4876fb8a7fc71f9a8307ea8db9c",
-    "pkgFile": "watch-ui-nor-26121113-d9eb7789.hbfw",
-    "pkgSize": 1908272,
-    "pkgSha256": "3f8ae45083c272018fb240197ce4fddfbae4eb97c97d36e94689166f1703acf1"
-  },
+  "ui": null,
   "policy": {
     "allowDowngrade": false,
     "minAppVersion": "0.8.22",
