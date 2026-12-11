@@ -1,18 +1,18 @@
 {
   "schema": 1,
   "channel": "stable",
-  "publishedAt": "2026-12-11T01:58:28Z",
-  "releaseSeq": 36,
-  "tag": "fw-v0.25.6",
-  "notes": "﻿0.25.6: steadier heart-rate readout, and \"end workout\" by voice works reliably.\n\nThe heart-rate number no longer flickers between single digits, low values,\n\"--\" and your real pulse while it is measuring. It stays \"--\" until the first\nreal reading, then holds it and counts smoothly to each new value.\n\nSaying \"end workout\" while a workout is running now always ends it, even when\nit is heard as \"start workout\".\n\nThe UI resource bundle is unchanged.",
+  "publishedAt": "2026-12-11T02:34:54Z",
+  "releaseSeq": 37,
+  "tag": "fw-v0.25.7",
+  "notes": "﻿0.25.7: the heart-rate number keeps both digits.\n\nWhile measuring, the pulse could lose its last digit for a moment, for\nexample 53 showing as 5 or 85 as 8. Every digit now has a fixed place, so the\nfull value always shows; readings of 100 and above shrink slightly to fit.\n\nThe UI resource bundle is unchanged.",
   "app": {
-    "version": "0.25.6",
+    "version": "0.25.7",
     "imageId": "0x2793",
-    "rawSize": 1204076,
-    "sha256": "80a013fffc1e7315878d7e060f06a2479e2a89901b424b1678facb04c0618b6a",
-    "pkgFile": "app-bank0-0.25.6-80a013ff.hbfw",
-    "pkgSize": 647664,
-    "pkgSha256": "35fc6505d521d871d7650c4d575eafef1f93a7661860c6f45e496cf60b3f9140"
+    "rawSize": 1204620,
+    "sha256": "aacaf01556d7428d511057dd81473c16f9e334fed518fd024c101219d57076d6",
+    "pkgFile": "app-bank0-0.25.7-aacaf015.hbfw",
+    "pkgSize": 648304,
+    "pkgSha256": "62e2f8f0b779ffeabaa2f3e169911303abc9164001d7955aed55e564715fb214"
   },
   "ui": null,
   "policy": {
