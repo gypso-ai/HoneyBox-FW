@@ -1,18 +1,18 @@
 {
   "schema": 1,
   "channel": "stable",
-  "publishedAt": "2026-12-10T10:21:06Z",
-  "releaseSeq": 35,
-  "tag": "fw-v0.25.5",
-  "notes": "0.25.5: \"Hi Realtek\" wakes the watch reliably again.\n\nRight after a voice assistant session, the wake word could miss because the\nscreen animation left too little time for listening. The wake-word listener\nnow shares the processor fairly with the screen, so saying \"Hi Realtek\" works\nright after the assistant closes, too.\n\nThe UI resource bundle is unchanged.",
+  "publishedAt": "2026-12-11T01:58:28Z",
+  "releaseSeq": 36,
+  "tag": "fw-v0.25.6",
+  "notes": "﻿0.25.6: steadier heart-rate readout, and \"end workout\" by voice works reliably.\n\nThe heart-rate number no longer flickers between single digits, low values,\n\"--\" and your real pulse while it is measuring. It stays \"--\" until the first\nreal reading, then holds it and counts smoothly to each new value.\n\nSaying \"end workout\" while a workout is running now always ends it, even when\nit is heard as \"start workout\".\n\nThe UI resource bundle is unchanged.",
   "app": {
-    "version": "0.25.5",
+    "version": "0.25.6",
     "imageId": "0x2793",
-    "rawSize": 1203404,
-    "sha256": "bd70df63bfd2527e3077e14f5fb5d0d79f3f51791f6da681cbc441f89c84e2e1",
-    "pkgFile": "app-bank0-0.25.5-bd70df63.hbfw",
-    "pkgSize": 647600,
-    "pkgSha256": "bf501847dbb173ae77167a454699025359f00ecf4dfe324270bbeb56ce3a4588"
+    "rawSize": 1204076,
+    "sha256": "80a013fffc1e7315878d7e060f06a2479e2a89901b424b1678facb04c0618b6a",
+    "pkgFile": "app-bank0-0.25.6-80a013ff.hbfw",
+    "pkgSize": 647664,
+    "pkgSha256": "35fc6505d521d871d7650c4d575eafef1f93a7661860c6f45e496cf60b3f9140"
   },
   "ui": null,
   "policy": {
