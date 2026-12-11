@@ -1,18 +1,18 @@
 {
   "schema": 1,
   "channel": "stable",
-  "publishedAt": "2026-12-11T02:34:54Z",
-  "releaseSeq": 37,
-  "tag": "fw-v0.25.7",
-  "notes": "﻿0.25.7: the heart-rate number keeps both digits.\n\nWhile measuring, the pulse could lose its last digit for a moment, for\nexample 53 showing as 5 or 85 as 8. Every digit now has a fixed place, so the\nfull value always shows; readings of 100 and above shrink slightly to fit.\n\nThe UI resource bundle is unchanged.",
+  "publishedAt": "2026-12-11T03:32:05Z",
+  "releaseSeq": 38,
+  "tag": "fw-v0.25.8",
+  "notes": "0.25.8: faster wake word.\n\nThe offline \"Hi Realtek\" wake word now does its work in faster memory,\nusing roughly half the processor time it needed before. The watch stays\nmore responsive while it listens, and listening keeps up even during busy\nanimations.\n\nThe UI resource bundle is unchanged.",
   "app": {
-    "version": "0.25.7",
+    "version": "0.25.8",
     "imageId": "0x2793",
-    "rawSize": 1204620,
-    "sha256": "aacaf01556d7428d511057dd81473c16f9e334fed518fd024c101219d57076d6",
-    "pkgFile": "app-bank0-0.25.7-aacaf015.hbfw",
-    "pkgSize": 648304,
-    "pkgSha256": "62e2f8f0b779ffeabaa2f3e169911303abc9164001d7955aed55e564715fb214"
+    "rawSize": 1204776,
+    "sha256": "b70e1681297c26445b39e2b3aff343b34e3cf08b29f155edeab4c6d9a641e09c",
+    "pkgFile": "app-bank0-0.25.8-b70e1681.hbfw",
+    "pkgSize": 648552,
+    "pkgSha256": "02a1aed0357da2e808c402ce68962fc0c646b52e962b2bee5cfb1d592dbecaaa"
   },
   "ui": null,
   "policy": {
