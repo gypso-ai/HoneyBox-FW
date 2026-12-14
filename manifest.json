@@ -1,18 +1,18 @@
 {
   "schema": 1,
   "channel": "stable",
-  "publishedAt": "2026-12-14T07:50:03Z",
-  "releaseSeq": 48,
-  "tag": "fw-v0.25.14",
-  "notes": "0.25.14: Watch log shows the real CPU load.\n\nThe Watch log page reported 100% CPU all the time: the load was measured as\ntime the processor spent asleep, but this chip's idle loop never sleeps. It\nis now measured as the time the idle thread runs. The regular heap summary\nno longer shows up as a warning, and the CPU peak and heap peak no longer\nshare one field name.\n\nThe UI resource bundle is unchanged.",
+  "publishedAt": "2026-12-14T08:42:50Z",
+  "releaseSeq": 49,
+  "tag": "fw-v0.25.15",
+  "notes": "0.25.15: Watch log keeps updating and shows the watch time.\n\nThe Watch log page stopped updating after the first wake word: while voice\naudio streamed to the phone, the log frames could not be confirmed and the\nwatch gave up on the log. It now waits for the voice stream to finish and\nsends the lines afterwards. Log lines now show the watch clock time instead\nof the time since boot (lines from before the last restart still show\ntheir uptime).\n\nThe UI resource bundle is unchanged.",
   "app": {
-    "version": "0.25.14",
+    "version": "0.25.15",
     "imageId": "0x2793",
-    "rawSize": 1211156,
-    "sha256": "a9a2ccaf4ef655610853a6065559205bed883fff0d23f9b2d08d7f0304d75b48",
-    "pkgFile": "app-bank0-0.25.14-a9a2ccaf.hbfw",
-    "pkgSize": 652116,
-    "pkgSha256": "976e157eb07f059a8ffa4c5998ccc48ec677ab9065b6a8fd2bd7187f6ab6c325"
+    "rawSize": 1211388,
+    "sha256": "5c274481b51b044214dfa66deb4a3d88ea1a093962006403c4b7b2470aaf7da0",
+    "pkgFile": "app-bank0-0.25.15-5c274481.hbfw",
+    "pkgSize": 652332,
+    "pkgSha256": "cd73e9c6ada4fcf698cd282674f121788bd059dd7f35838c91bc1eceabf41504"
   },
   "ui": null,
   "policy": {
