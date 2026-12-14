@@ -1,18 +1,18 @@
 {
   "schema": 1,
   "channel": "stable",
-  "publishedAt": "2026-12-14T03:00:09Z",
-  "releaseSeq": 46,
-  "tag": "fw-v0.25.12",
-  "notes": "0.25.12: a hung watch now restarts itself instead of staying black.\n\nA customer watch went black and stopped responding while Bluetooth kept\nadvertising. The watchdog used to be fed by an independent thread no matter\nwhat the rest of the firmware was doing, so a stuck UI loop never reset the\nchip. The watchdog is now fed only while the UI loop is alive (20 s timeout)\nand while the system workqueue keeps running (30 s), so a hang resets the\nwatch. Several loops that could wait forever (heart-rate sensor retries, LCD\ntransfer waits, wake-word / recorder shutdown, OTA paused rendering) now give\nup after a timeout.\n\nHolding the crown for 10 s restarts the watch, even when it is frozen\n(hard reset at 12 s). HoneyBox can also restart the watch over Bluetooth\nwithout pairing (Firmware OTA page -> Rescue -> Restart watch).\n\nThe UI resource bundle is unchanged.",
+  "publishedAt": "2026-12-14T06:49:53Z",
+  "releaseSeq": 47,
+  "tag": "fw-v0.25.13",
+  "notes": "0.25.13: important watch logs on the phone (Watch log page).\n\nHoneyBox gets a new \"Watch log\" page: open it and the watch sends its recent\nlog lines, then new ones as they happen. Only the important ones: frame rate,\nframe time and CPU load every 5 s, errors and warnings, and feature events\n(boot and the reason for the last reset, wake word, OTA, screen on/off,\nBluetooth disconnects). Lines written just before a watchdog reset or a crash\nsurvive the reboot, so a hang can be read back afterwards.\n\nThe cost on the watch is small: the CPU load comes from two idle/interrupt\nhooks, and nothing is sent unless the page is open.\n\nThe UI resource bundle is unchanged.",
   "app": {
-    "version": "0.25.12",
+    "version": "0.25.13",
     "imageId": "0x2793",
-    "rawSize": 1207152,
-    "sha256": "ec0461664d42e7d3d5ad24170e50117522ddea1f4358b044347a93ea4f58bb92",
-    "pkgFile": "app-bank0-0.25.12-ec046166.hbfw",
-    "pkgSize": 649972,
-    "pkgSha256": "1161901729238792be0c133bf07d4898d7143974886d4697feca59d6e2b3900e"
+    "rawSize": 1211036,
+    "sha256": "0143ce9482d4b6f66f47be88c8111e8cd3cb6edeccf58541c6faceb65aa3f792",
+    "pkgFile": "app-bank0-0.25.13-0143ce94.hbfw",
+    "pkgSize": 652052,
+    "pkgSha256": "3609c2c624337708b552552f6e1c8a29dde37dd80669f3d72076af0df042291a"
   },
   "ui": null,
   "policy": {
