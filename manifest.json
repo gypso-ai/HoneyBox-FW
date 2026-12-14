@@ -1,18 +1,18 @@
 {
   "schema": 1,
   "channel": "stable",
-  "publishedAt": "2026-12-14T06:49:53Z",
-  "releaseSeq": 47,
-  "tag": "fw-v0.25.13",
-  "notes": "0.25.13: important watch logs on the phone (Watch log page).\n\nHoneyBox gets a new \"Watch log\" page: open it and the watch sends its recent\nlog lines, then new ones as they happen. Only the important ones: frame rate,\nframe time and CPU load every 5 s, errors and warnings, and feature events\n(boot and the reason for the last reset, wake word, OTA, screen on/off,\nBluetooth disconnects). Lines written just before a watchdog reset or a crash\nsurvive the reboot, so a hang can be read back afterwards.\n\nThe cost on the watch is small: the CPU load comes from two idle/interrupt\nhooks, and nothing is sent unless the page is open.\n\nThe UI resource bundle is unchanged.",
+  "publishedAt": "2026-12-14T07:50:03Z",
+  "releaseSeq": 48,
+  "tag": "fw-v0.25.14",
+  "notes": "0.25.14: Watch log shows the real CPU load.\n\nThe Watch log page reported 100% CPU all the time: the load was measured as\ntime the processor spent asleep, but this chip's idle loop never sleeps. It\nis now measured as the time the idle thread runs. The regular heap summary\nno longer shows up as a warning, and the CPU peak and heap peak no longer\nshare one field name.\n\nThe UI resource bundle is unchanged.",
   "app": {
-    "version": "0.25.13",
+    "version": "0.25.14",
     "imageId": "0x2793",
-    "rawSize": 1211036,
-    "sha256": "0143ce9482d4b6f66f47be88c8111e8cd3cb6edeccf58541c6faceb65aa3f792",
-    "pkgFile": "app-bank0-0.25.13-0143ce94.hbfw",
-    "pkgSize": 652052,
-    "pkgSha256": "3609c2c624337708b552552f6e1c8a29dde37dd80669f3d72076af0df042291a"
+    "rawSize": 1211156,
+    "sha256": "a9a2ccaf4ef655610853a6065559205bed883fff0d23f9b2d08d7f0304d75b48",
+    "pkgFile": "app-bank0-0.25.14-a9a2ccaf.hbfw",
+    "pkgSize": 652116,
+    "pkgSha256": "976e157eb07f059a8ffa4c5998ccc48ec677ab9065b6a8fd2bd7187f6ab6c325"
   },
   "ui": null,
   "policy": {
