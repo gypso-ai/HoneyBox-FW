@@ -1,18 +1,18 @@
 {
   "schema": 1,
   "channel": "stable",
-  "publishedAt": "2026-12-11T10:36:28Z",
-  "releaseSeq": 45,
-  "tag": "fw-v0.25.11",
-  "notes": "0.25.11: the phone's Back button closes the voice overlay again.\n\nWhen the AI overlay was open, a Back command from the phone (the voice\nassistant's \"return\", the phone's watch-control page, UI_CMD_BACK/WA_BACK) was\ntreated like the crown's \"I'm done talking\" shortcut: the page did not move and\nthe watch only blinked \"received\". Back from the phone now closes the overlay\nfirst and then goes back as usual; crown and touch behaviour are unchanged.\n\nWake-word processing is also lighter: the KWS weights and frontend tables are\ncopied into PSRAM at start-up and the per-frame code runs from ITCM, so the\nwatch returns to listening sooner after a UI cue.\n\nThe UI resource bundle is unchanged.",
+  "publishedAt": "2026-12-14T03:00:09Z",
+  "releaseSeq": 46,
+  "tag": "fw-v0.25.12",
+  "notes": "0.25.12: a hung watch now restarts itself instead of staying black.\n\nA customer watch went black and stopped responding while Bluetooth kept\nadvertising. The watchdog used to be fed by an independent thread no matter\nwhat the rest of the firmware was doing, so a stuck UI loop never reset the\nchip. The watchdog is now fed only while the UI loop is alive (20 s timeout)\nand while the system workqueue keeps running (30 s), so a hang resets the\nwatch. Several loops that could wait forever (heart-rate sensor retries, LCD\ntransfer waits, wake-word / recorder shutdown, OTA paused rendering) now give\nup after a timeout.\n\nHolding the crown for 10 s restarts the watch, even when it is frozen\n(hard reset at 12 s). HoneyBox can also restart the watch over Bluetooth\nwithout pairing (Firmware OTA page -> Rescue -> Restart watch).\n\nThe UI resource bundle is unchanged.",
   "app": {
-    "version": "0.25.11",
+    "version": "0.25.12",
     "imageId": "0x2793",
-    "rawSize": 1204532,
-    "sha256": "c7b73db74ffe4880827140693e4bc5fc8cfc3def88ca2e1c7180900a836fa844",
-    "pkgFile": "app-bank0-0.25.11-c7b73db7.hbfw",
-    "pkgSize": 648264,
-    "pkgSha256": "c12716ded9f87cd92601011d78a007766ff40c4c1af16978bab872b5037cc099"
+    "rawSize": 1207152,
+    "sha256": "ec0461664d42e7d3d5ad24170e50117522ddea1f4358b044347a93ea4f58bb92",
+    "pkgFile": "app-bank0-0.25.12-ec046166.hbfw",
+    "pkgSize": 649972,
+    "pkgSha256": "1161901729238792be0c133bf07d4898d7143974886d4697feca59d6e2b3900e"
   },
   "ui": null,
   "policy": {
