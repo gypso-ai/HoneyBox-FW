@@ -1,18 +1,18 @@
 {
   "schema": 1,
   "channel": "stable",
-  "publishedAt": "2026-12-14T11:11:21Z",
-  "releaseSeq": 50,
-  "tag": "fw-v0.25.16",
-  "notes": "0.25.16: The wake word now runs the int8 quantized model.\n\nThe offline wake word (\"Hi Realtek\") switched from the float32 DS-TCN build to\nthe int8 quantized build of the same network. Waking, the 0.90 threshold, the\n2 s refractory window and the assistant hand-off are unchanged; only the\nweights and the arithmetic are narrower.\n\n- Weights plus frontend tables drop from 92.6 KB to 34.2 KB, and the\n  per-frame re-read drops from 92.6 KB to 28 KB, so the model waits far less\n  on NOR XIP (measured: 1.9 ms average per 20 ms of audio, against 3.2 ms\n  for the float32 build).\n- Library state drops from 32.8 KB to 12.4 KB of PSRAM.\n- The fbank frontend is still float32, so the hard-float build requirement is\n  unchanged.\n\nVerified on hardware: startup reports \"hi_realtek ds-tcn int8-mve\", two wake\nwords out of two attempts, zero dropped audio frames in 60 s, no overflow.\n\nThe UI resource bundle is unchanged.",
+  "publishedAt": "2026-12-15T02:42:02Z",
+  "releaseSeq": 51,
+  "tag": "fw-v0.25.17",
+  "notes": "0.25.17: The Watch log now records each voice command from start to finish.\n\nFor every wake-word or voice take the Watch log shows:\n\n- how long the recording was and why it ended (you stopped talking, the\n  8-second limit, or a tap / leaving the page);\n- the action the phone sent and whether the watch accepted it;\n- the result once the watch carried it out, with the new level for\n  brightness and volume (for example \"voice done 0x47 -> 60\");\n- whether the phone understood the take, and a warning when the watch\n  gave up waiting or the microphone could not start.\n\nTogether with the HoneyBox app update (which adds what the phone heard and\nsaves the Watch log to a file automatically), a long wake-word / voice test\ncan be checked from a single log file.\n\nAlso includes 0.25.16: the wake word runs the int8 quantized model.\n\nThe UI resource bundle is unchanged.",
   "app": {
-    "version": "0.25.16",
+    "version": "0.25.17",
     "imageId": "0x2793",
-    "rawSize": 1151236,
-    "sha256": "1a78104cfcfa079fcc3bd80129089c1841c555d643fe0698590c1c026d07d5a1",
-    "pkgFile": "app-bank0-0.25.16-1a78104c.hbfw",
-    "pkgSize": 595848,
-    "pkgSha256": "655607cd8bf9363b4a621b02c926054b4c07a0dd599b2cf79fc6f28345780de4"
+    "rawSize": 1151956,
+    "sha256": "4d707fc029855f06d8152435d8373f9616c9a1d57416b74d42968d3c63787a03",
+    "pkgFile": "app-bank0-0.25.17-4d707fc0.hbfw",
+    "pkgSize": 596332,
+    "pkgSha256": "57bb8221c6a29a6562f053bc64602708557769dc35b86dd7a2b34c4fa05b47ae"
   },
   "ui": null,
   "policy": {
