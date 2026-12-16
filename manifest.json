@@ -1,28 +1,20 @@
 {
   "schema": 1,
   "channel": "stable",
-  "publishedAt": "2026-12-16T06:58:36Z",
-  "releaseSeq": 54,
-  "tag": "fw-v0.25.19",
-  "notes": "0.25.19：正常产品固件新增「整点自动亮屏周期」压力测试，并补充 air log 定位证据。\n\n* 入口：设置 → 固件/芯片（版本号）→ 系统（重启/关机）页，`关机` 下方新增小按钮「亮屏压测」。\n* 行为：点击后进入频繁循环的自动亮屏压力测试，每轮约 3 秒：息屏 0.8 s → 自动唤醒（按钮显示 `压测中 #N`）→ 亮屏 1.5 s → 暗屏 0.7 s → 息屏，反复走与提醒唤醒相同的 Power 阶段、背光和整帧渲染路径。\n* 退出：测试期间触摸、表冠旋转、抬手和唤醒词会被忽略（避免误触重启/关机）；点按表冠按键退出测试，10 s 长按表冠重启保留。\n* air log：`wake stress start` / `wake stress #N off|dim|awake` / `wake stress #N reinit begin|done <ms> ms` / `wake stress stop cycles=N`；测试期间 STAT 行追加 `stress=#N`；息屏面板重初始化同时记录 `lcd reinit begin/done`。若某一阶段卡死，最后一行日志与 supervisor 的 phase/线程名可直接定位。\n* UI 资源包已更新（新增中/英文字模），请将 App 镜像和 UI 资源包一起在线升级。",
+  "publishedAt": "2026-12-16T07:12:32Z",
+  "releaseSeq": 55,
+  "tag": "fw-v0.25.20",
+  "notes": "0.25.20：亮屏压测功能改为纯英文 ASCII 标签，不改动 UI 资源包，仅需升级 App 镜像。\n\n* 本版取代 0.25.19（0.25.19 附带的新增字模 UI 资源包更新不再需要）。\n* 压测入口不变：设置 → 固件/芯片（版本号）→ 系统（重启/关机）页 → `关机` 下方的小按钮，按钮/状态/提示显示英文 `Wake stress` / `Stress #N` / `Crown to exit`，全部复用已有 ASCII 字模，UI 资源包与 0.25.18 完全一致。\n* 压测行为、表冠按键退出和 air log 埋点不变（`wake stress start` / `wake stress #N off|dim|awake` / `wake stress #N reinit begin|done <ms> ms` / `wake stress stop cycles=N`，STAT 行追加 `stress=#N`）。",
   "app": {
-    "version": "0.25.19",
+    "version": "0.25.20",
     "imageId": "0x2793",
-    "rawSize": 1157228,
-    "sha256": "6edcc3381563773f4d99c7d547747b1740877528aa2c7afae2b9075d12ae87d7",
-    "pkgFile": "app-bank0-0.25.19-6edcc338.hbfw",
-    "pkgSize": 599296,
-    "pkgSha256": "19dc55c4f61ac93e0aa4a58ad163bf394fd5ec27acb2b81b6c918781199ffe55"
+    "rawSize": 1156756,
+    "sha256": "8a508910a9e8be4dbe45d2e62d280e152499468a23702014ae27c858a52db830",
+    "pkgFile": "app-bank0-0.25.20-8a508910.hbfw",
+    "pkgSize": 598920,
+    "pkgSha256": "3db8612b54757f9542700974fac04cf6b3763835ea1236c7dc7be6f424c6a165"
   },
-  "ui": {
-    "uiBuildId": 26121614,
-    "wtocVersion": 1,
-    "rawSize": 9730288,
-    "sha256": "863396cbf973cf7df312f8df4e3499c8426a6b8b7c2c0d17a89e7cb84970b545",
-    "pkgFile": "watch-ui-nor-26121614-863396cb.hbfw",
-    "pkgSize": 1909412,
-    "pkgSha256": "1c388333013836c6bc8b5cfe1ac1b921492934566fba0a281322ed3512e976d5"
-  },
+  "ui": null,
   "policy": {
     "allowDowngrade": false,
     "minAppVersion": "0.8.22",
