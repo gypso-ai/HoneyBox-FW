@@ -1,18 +1,18 @@
 {
   "schema": 1,
   "channel": "stable",
-  "publishedAt": "2026-12-16T07:39:45Z",
-  "releaseSeq": 56,
-  "tag": "fw-v0.25.21",
-  "notes": "0.25.21：亮屏压测改为真实弹窗/闹钟触发；去掉后台定时测心率；UI 资源包不变，仅升级 App 镜像。\n\n* 亮屏压测每轮息屏结束后按「站立提醒 → 喝水提醒 → 闹钟响铃」循环触发真实路径再唤醒：\n  - 站立 / 喝水：走 `raise_notice`，通知入列并弹出通知弹窗卡；\n  - 闹钟：走真实响铃接管页（含震动/响铃与通知入列）；\n  - 亮屏阶段结束进入暗屏前自动关闭弹窗/响铃；点按表冠退出时恢复测试前的通知列表。\n* air log 新增 `wake stress #N trigger stand|water|alarm`，配合原有阶段日志定位卡死阶段。\n* 去掉后台定时测心率：VC30x 不再每 10 分钟自动 spot 测量，只在健康页显示期间连续测量，离开健康页立即关闭传感器并撤下数值。\n* 压测标签仍为既有 ASCII 英文，UI 资源包与 0.25.20 完全一致，只需升级 App 镜像。",
+  "publishedAt": "2026-12-16T07:57:10Z",
+  "releaseSeq": 57,
+  "tag": "fw-v0.25.22",
+  "notes": "0.25.22：亮屏压测启动后自动跳转到激光玻璃表盘（最高 CPU load），UI 资源包不变，仅升级 App 镜像。\n\n* 点击「Wake stress」后立即切到激光玻璃表盘（FACES[0]），每次自动唤醒和弹窗/闹钟触发都在这块表盘上重绘，压力更高。\n* 其余压测行为不变：站立/喝水/闹钟循环触发、表冠退出并恢复通知列表、air log 记录 `wake stress #N trigger stand|water|alarm`。\n* UI 资源包与 0.25.20 完全一致，只需升级 App 镜像。",
   "app": {
-    "version": "0.25.21",
+    "version": "0.25.22",
     "imageId": "0x2793",
-    "rawSize": 1157968,
-    "sha256": "6026c1a90b764fbd958265f8771bb525bfb4db61e363f9a8466b366698b8b4c9",
-    "pkgFile": "app-bank0-0.25.21-6026c1a9.hbfw",
-    "pkgSize": 599692,
-    "pkgSha256": "20983b19acb4b4bd6cff3c8b201b2fe540f66ba748e368fee8dec507b214b4d7"
+    "rawSize": 1158056,
+    "sha256": "2709aeca01f1558662646a65f4fc55fa86184624ca5dd041a9c5593b356103d9",
+    "pkgFile": "app-bank0-0.25.22-2709aeca.hbfw",
+    "pkgSize": 599600,
+    "pkgSha256": "917c5e82965623a8a98ad6f6e0bcfc91b421b99126d8daa03a60f20384f2d8f4"
   },
   "ui": null,
   "policy": {
