@@ -1,20 +1,28 @@
 {
   "schema": 1,
   "channel": "stable",
-  "publishedAt": "2026-12-15T06:42:55Z",
-  "releaseSeq": 53,
-  "tag": "fw-v0.25.18",
-  "notes": "0.25.18: Diagnostics for the black-screen freeze and a FlashDB lock-order fix.\n\nThis build adds the evidence needed to find why the watch could go black and unresponsive while the screen was off:\n\n- the Watch log now records every time and flash operation (wall-clock write, flash erase start/end, slow or failed writes, lock waits);\n- the supervisor reports every 30 seconds how long the UI, the work queue and the Bluetooth l2 task have been silent, and warns 5-10 seconds before a stall reset;\n- the l2 task flushes the Watch log on its own, so lines keep arriving even when the UI thread is stuck;\n- a CPU fault now records the fault registers and the running thread name in the Watch log and resets at once instead of a long RAM dump;\n- every log line is written to PSRAM immediately, so the last lines survive a reset.\n\nIt also fixes a lock-order inversion between wall-clock persistence and the FlashDB/render guard that could make a flash erase run unguarded while the UI held the lock.\n\nThe UI resource bundle is unchanged.",
+  "publishedAt": "2026-12-16T06:58:36Z",
+  "releaseSeq": 54,
+  "tag": "fw-v0.25.19",
+  "notes": "0.25.19：正常产品固件新增「整点自动亮屏周期」压力测试，并补充 air log 定位证据。\n\n* 入口：设置 → 固件/芯片（版本号）→ 系统（重启/关机）页，`关机` 下方新增小按钮「亮屏压测」。\n* 行为：点击后进入频繁循环的自动亮屏压力测试，每轮约 3 秒：息屏 0.8 s → 自动唤醒（按钮显示 `压测中 #N`）→ 亮屏 1.5 s → 暗屏 0.7 s → 息屏，反复走与提醒唤醒相同的 Power 阶段、背光和整帧渲染路径。\n* 退出：测试期间触摸、表冠旋转、抬手和唤醒词会被忽略（避免误触重启/关机）；点按表冠按键退出测试，10 s 长按表冠重启保留。\n* air log：`wake stress start` / `wake stress #N off|dim|awake` / `wake stress #N reinit begin|done <ms> ms` / `wake stress stop cycles=N`；测试期间 STAT 行追加 `stress=#N`；息屏面板重初始化同时记录 `lcd reinit begin/done`。若某一阶段卡死，最后一行日志与 supervisor 的 phase/线程名可直接定位。\n* UI 资源包已更新（新增中/英文字模），请将 App 镜像和 UI 资源包一起在线升级。",
   "app": {
-    "version": "0.25.18",
+    "version": "0.25.19",
     "imageId": "0x2793",
-    "rawSize": 1153760,
-    "sha256": "89604f629c509ca4c2bd7d95c4fb5d8eaaabd208e8fb3385125d18c3bfe4e51a",
-    "pkgFile": "app-bank0-0.25.18-89604f62.hbfw",
-    "pkgSize": 597616,
-    "pkgSha256": "146459960c92969843c8bce6ff9e998d611d14cda04fc08dcde169ad95c4fbf4"
+    "rawSize": 1157228,
+    "sha256": "6edcc3381563773f4d99c7d547747b1740877528aa2c7afae2b9075d12ae87d7",
+    "pkgFile": "app-bank0-0.25.19-6edcc338.hbfw",
+    "pkgSize": 599296,
+    "pkgSha256": "19dc55c4f61ac93e0aa4a58ad163bf394fd5ec27acb2b81b6c918781199ffe55"
   },
-  "ui": null,
+  "ui": {
+    "uiBuildId": 26121614,
+    "wtocVersion": 1,
+    "rawSize": 9730288,
+    "sha256": "863396cbf973cf7df312f8df4e3499c8426a6b8b7c2c0d17a89e7cb84970b545",
+    "pkgFile": "watch-ui-nor-26121614-863396cb.hbfw",
+    "pkgSize": 1909412,
+    "pkgSha256": "1c388333013836c6bc8b5cfe1ac1b921492934566fba0a281322ed3512e976d5"
+  },
   "policy": {
     "allowDowngrade": false,
     "minAppVersion": "0.8.22",
