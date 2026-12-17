@@ -1,18 +1,18 @@
 {
   "schema": 1,
   "channel": "stable",
-  "publishedAt": "2026-12-16T07:57:10Z",
-  "releaseSeq": 57,
-  "tag": "fw-v0.25.22",
-  "notes": "0.25.22：亮屏压测启动后自动跳转到激光玻璃表盘（最高 CPU load），UI 资源包不变，仅升级 App 镜像。\n\n* 点击「Wake stress」后立即切到激光玻璃表盘（FACES[0]），每次自动唤醒和弹窗/闹钟触发都在这块表盘上重绘，压力更高。\n* 其余压测行为不变：站立/喝水/闹钟循环触发、表冠退出并恢复通知列表、air log 记录 `wake stress #N trigger stand|water|alarm`。\n* UI 资源包与 0.25.20 完全一致，只需升级 App 镜像。",
+  "publishedAt": "2026-12-17T02:32:22Z",
+  "releaseSeq": 58,
+  "tag": "fw-v0.25.23",
+  "notes": "0.25.23：LCD 面板全量重新初始化耗时减半（约 590ms 降到 300ms），并补齐 air log 证据；UI 资源包不变，仅升级 App 镜像。\n\n* GC9B71 熄屏 re-init：跳过面板已稳定时的 50ms 上电等待，RST 低脉宽 50→10ms，0x29 display-on 与末尾 0x2C 预写等待 120→20ms；0x11 sleep-out 的 120ms 与全屏清黑保留。\n* air log：lcd reinit begin age=Ns / lcd reinit done Nms (age=Ns) / lcd reinit skip age=Ns (<300s)；热插拔与硬件等待超时触发的全量 re-init 也记录耗时。\n* UI 资源包与 0.25.22 完全一致，只需升级 App 镜像。",
   "app": {
-    "version": "0.25.22",
+    "version": "0.25.23",
     "imageId": "0x2793",
-    "rawSize": 1158056,
-    "sha256": "2709aeca01f1558662646a65f4fc55fa86184624ca5dd041a9c5593b356103d9",
-    "pkgFile": "app-bank0-0.25.22-2709aeca.hbfw",
-    "pkgSize": 599600,
-    "pkgSha256": "917c5e82965623a8a98ad6f6e0bcfc91b421b99126d8daa03a60f20384f2d8f4"
+    "rawSize": 1158356,
+    "sha256": "81b6a38054858c50104b8bab5f61a1dd990fdac049d29620453b27037117bc87",
+    "pkgFile": "app-bank0-0.25.23-81b6a380.hbfw",
+    "pkgSize": 599716,
+    "pkgSha256": "c314a44e11e67132f4750166443cac47f99b470e315e3ef6eab06210571b8200"
   },
   "ui": null,
   "policy": {
