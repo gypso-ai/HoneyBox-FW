@@ -1,18 +1,18 @@
 {
   "schema": 1,
   "channel": "stable",
-  "publishedAt": "2026-12-17T11:16:24Z",
-  "releaseSeq": 59,
-  "tag": "fw-v0.25.25",
-  "notes": "0.25.25：关闭应用侧 Flash 持久化（规避 XIP 取指被 Flash 擦写打断导致的随机重启），并加入 KWS 线程长按表冠兜底硬复位；UI 资源包不变，仅升级 App 镜像。\n\n* 新增编译期开关 CONFIG_WATCH_APP_FLASH_PERSIST（本版默认 n）：健康历史/同步水位、时间 time.epoch（含 900 s 持久化与失败重试）、ui.lang、ui.prefs、照片表盘在运行期不再擦写 NOR，避免 Flash 擦写风暴与周期频繁擦写。\n* 关闭后开机固定默认：英文、09:00、激光玻璃表盘；手机对时仍写 RTC（仅 RAM/AON），健康当天数据、语言与设置只保留本次上电，重启回默认。\n* 保留 App OTA、UI 资源包 OTA 与 BLE 绑定写入（bt.pairing）。\n* 新增长按表冠 12 s 硬复位兜底：由常驻的 KWS 线程轮询表冠（不依赖内核 tick），内核 tick 停摆、UI 主循环卡死时仍可长按表冠重启（复位原因 crown held）。\n* 版本 0.25.25，与 0.25.24 合并发布（0.25.24 为表冠兜底，未单独发布）。",
+  "publishedAt": "2026-12-17T11:24:04Z",
+  "releaseSeq": 60,
+  "tag": "fw-v0.25.26",
+  "notes": "0.25.26：空更新，仅版本号 +1（功能代码与 0.25.25 完全一致）；UI 资源包不变，仅升级 App 镜像。\n\n* 用于走通 / 复测 HoneyBox 在线升级链路：手机端按 app.version 严格大于手表当前版本判定有更新。\n* 无功能、协议与持久化变更；0.25.25 的改动（关闭应用侧 Flash 持久化、KWS 线程长按表冠 12 s 兜底硬复位）保持不变。",
   "app": {
-    "version": "0.25.25",
+    "version": "0.25.26",
     "imageId": "0x2793",
     "rawSize": 1150900,
-    "sha256": "431915d027c5f4df7262d94d0ccd82a8a245df75482bf8d82e22e4b18d2c13d6",
-    "pkgFile": "app-bank0-0.25.25-431915d0.hbfw",
-    "pkgSize": 597264,
-    "pkgSha256": "d6dc38fafe5b960c0fa5a8b0fac5e292afae379444cd5923871c71d17fb76b20"
+    "sha256": "54172bcab6b2266a249651fe2064de605e43954b6773e93a1da790ee6db2730e",
+    "pkgFile": "app-bank0-0.25.26-54172bca.hbfw",
+    "pkgSize": 597124,
+    "pkgSha256": "cab4107771f3162fec5641b6aa8170d643737ace655faef2f965edf99c543e4c"
   },
   "ui": null,
   "policy": {
