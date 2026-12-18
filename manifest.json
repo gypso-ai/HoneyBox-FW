@@ -1,18 +1,18 @@
 {
   "schema": 1,
   "channel": "stable",
-  "publishedAt": "2026-12-17T11:24:04Z",
-  "releaseSeq": 60,
-  "tag": "fw-v0.25.26",
-  "notes": "0.25.26：空更新，仅版本号 +1（功能代码与 0.25.25 完全一致）；UI 资源包不变，仅升级 App 镜像。\n\n* 用于走通 / 复测 HoneyBox 在线升级链路：手机端按 app.version 严格大于手表当前版本判定有更新。\n* 无功能、协议与持久化变更；0.25.25 的改动（关闭应用侧 Flash 持久化、KWS 线程长按表冠 12 s 兜底硬复位）保持不变。",
+  "publishedAt": "2026-12-18T03:09:35Z",
+  "releaseSeq": 61,
+  "tag": "fw-v0.25.27",
+  "notes": "0.25.27：修复内核 tick 停摆导致的黑屏卡死；UI 资源包不变，仅升级 App 镜像。\n\n* 删除 RTL87X3G idle 循环中无条件的 wdg_kick()，看门狗只由 app_supervisor 按 UI 心跳门控的定时器喂狗；tick 停摆导致 supervisor 定时器失效时，idle 线程不再继续保活，恢复看门狗自动复位兜底。\n* sys_clock_announce() 增加时基防跳变保护：非 tickless 下强制 ticks=1，检测并恢复 curr_tick 异常跳变，钳制异常 dticks 与 announce_remaining，并输出 [clock] 诊断日志。\n* 版本 0.25.27，mp.ini Version=0.25.27.0 / OtaVersion=27；UI 资源包不变，仅升级 App 镜像。",
   "app": {
-    "version": "0.25.26",
+    "version": "0.25.27",
     "imageId": "0x2793",
-    "rawSize": 1150900,
-    "sha256": "54172bcab6b2266a249651fe2064de605e43954b6773e93a1da790ee6db2730e",
-    "pkgFile": "app-bank0-0.25.26-54172bca.hbfw",
-    "pkgSize": 597124,
-    "pkgSha256": "cab4107771f3162fec5641b6aa8170d643737ace655faef2f965edf99c543e4c"
+    "rawSize": 1151232,
+    "sha256": "63774feec7f308ed7ccecf10e92002157534925543ac83e1a13d43df091602fd",
+    "pkgFile": "app-bank0-0.25.27-63774fee.hbfw",
+    "pkgSize": 597452,
+    "pkgSha256": "ddfbf3bdc15f7e235c1f6fe02b0c366499242fbdb877a6b0158b0ce2579799c5"
   },
   "ui": null,
   "policy": {
