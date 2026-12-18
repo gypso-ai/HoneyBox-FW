@@ -1,18 +1,18 @@
 {
   "schema": 1,
   "channel": "stable",
-  "publishedAt": "2026-12-18T03:09:35Z",
-  "releaseSeq": 61,
-  "tag": "fw-v0.25.27",
-  "notes": "0.25.27：修复内核 tick 停摆导致的黑屏卡死；UI 资源包不变，仅升级 App 镜像。\n\n* 删除 RTL87X3G idle 循环中无条件的 wdg_kick()，看门狗只由 app_supervisor 按 UI 心跳门控的定时器喂狗；tick 停摆导致 supervisor 定时器失效时，idle 线程不再继续保活，恢复看门狗自动复位兜底。\n* sys_clock_announce() 增加时基防跳变保护：非 tickless 下强制 ticks=1，检测并恢复 curr_tick 异常跳变，钳制异常 dticks 与 announce_remaining，并输出 [clock] 诊断日志。\n* 版本 0.25.27，mp.ini Version=0.25.27.0 / OtaVersion=27；UI 资源包不变，仅升级 App 镜像。",
+  "publishedAt": "2026-12-18T03:57:45Z",
+  "releaseSeq": 62,
+  "tag": "fw-v0.25.28",
+  "notes": "0.25.28：关闭 MCU 侧 Realtek 音频库的 INFO/TRACE 调试日志，减少 COM12 日志刷屏；UI 资源包不变，仅升级 App 镜像。\n\n* 启动时调用 log_module_trace_set(MODULE_AUDIO, LEVEL_INFO/LEVEL_TRACE, false)，抑制 audio_mgr_event_post / audio_track_path_cback / AUDIO_PATH_EVT_DATA_IND 等每帧打印，保留 WARN/ERROR。\n* DSP 侧日志级别仍由 APP_Config 控制，本次未改动。\n* 版本 0.25.28，mp.ini Version=0.25.28.0 / OtaVersion=28；UI 资源包不变，仅升级 App 镜像。",
   "app": {
-    "version": "0.25.27",
+    "version": "0.25.28",
     "imageId": "0x2793",
-    "rawSize": 1151232,
-    "sha256": "63774feec7f308ed7ccecf10e92002157534925543ac83e1a13d43df091602fd",
-    "pkgFile": "app-bank0-0.25.27-63774fee.hbfw",
-    "pkgSize": 597452,
-    "pkgSha256": "ddfbf3bdc15f7e235c1f6fe02b0c366499242fbdb877a6b0158b0ce2579799c5"
+    "rawSize": 1151264,
+    "sha256": "375798d046f524e7ee9b563f3689b3b9cdaceb75cbfbbfc6ae9626c1d509953b",
+    "pkgFile": "app-bank0-0.25.28-375798d0.hbfw",
+    "pkgSize": 597632,
+    "pkgSha256": "9fcfa9d62336ea625646c5e3295e0bd30e0df756698cf04587adf50b669a20f4"
   },
   "ui": null,
   "policy": {
