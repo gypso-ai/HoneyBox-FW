@@ -1,20 +1,28 @@
 {
   "schema": 1,
   "channel": "stable",
-  "publishedAt": "2026-12-18T03:57:45Z",
-  "releaseSeq": 62,
-  "tag": "fw-v0.25.28",
-  "notes": "0.25.28：关闭 MCU 侧 Realtek 音频库的 INFO/TRACE 调试日志，减少 COM12 日志刷屏；UI 资源包不变，仅升级 App 镜像。\n\n* 启动时调用 log_module_trace_set(MODULE_AUDIO, LEVEL_INFO/LEVEL_TRACE, false)，抑制 audio_mgr_event_post / audio_track_path_cback / AUDIO_PATH_EVT_DATA_IND 等每帧打印，保留 WARN/ERROR。\n* DSP 侧日志级别仍由 APP_Config 控制，本次未改动。\n* 版本 0.25.28，mp.ini Version=0.25.28.0 / OtaVersion=28；UI 资源包不变，仅升级 App 镜像。",
+  "publishedAt": "2026-12-21T09:25:25Z",
+  "releaseSeq": 63,
+  "tag": "fw-v0.27.1",
+  "notes": "0.27.1：edge-tts 预录语音与心率播报修复；本次 App 镜像与 UI 资源包必须一起升级。\n\n* 新增 16 段中英双语预录语音（WVOX，129,740 B）：start（3·2·1·go）、paused、resumed、ended、hr_start（开始测量心率）、hr_result（固定 72 bpm）、alarm_set（闹钟设置完成）、summary（固定 5.2 km / 30:12 / 5'48\"）。\n* WVOX 作为 UI 资源包新段（WTOC id 10）随 watch-ui-nor.bin 发布；手表启动时拷入 UI PSRAM 0xE0000..0x100000（128 KiB）。\n* 进入心率页（触摸 / 表冠 / 手机导航 / 语音）统一启动 8 s 测量窗口并播放 hr_start / hr_result；结束运动 1.5 s 后播放 summary；闹钟保存成功播放 alarm_set；手机端不再合成 ref 36。\n* 静态语音全部由 edge-tts 预生成，改善英文听感；实时 TTS 仅保留运动中区间（ref 8）、高心率（ref 22）、运动后恢复（ref 33）三条动态播报。\n* UI 资源包同时包含最新字模与界面（高心率卡片等）。\n* 版本 0.27.1，mp.ini Version=0.27.1.0 / OtaVersion=31。",
   "app": {
-    "version": "0.25.28",
+    "version": "0.27.1",
     "imageId": "0x2793",
-    "rawSize": 1151264,
-    "sha256": "375798d046f524e7ee9b563f3689b3b9cdaceb75cbfbbfc6ae9626c1d509953b",
-    "pkgFile": "app-bank0-0.25.28-375798d0.hbfw",
-    "pkgSize": 597632,
-    "pkgSha256": "9fcfa9d62336ea625646c5e3295e0bd30e0df756698cf04587adf50b669a20f4"
+    "rawSize": 1162104,
+    "sha256": "ec45b93d420824869071d0d7f2055767234f0654acccd94be46ea1cd605416eb",
+    "pkgFile": "app-bank0-0.27.1-ec45b93d.hbfw",
+    "pkgSize": 603192,
+    "pkgSha256": "a378a84303ee51f7c57db68499dc0ebae54045dfdd8d61bc15092513bb1917e6"
   },
-  "ui": null,
+  "ui": {
+    "uiBuildId": 26122117,
+    "wtocVersion": 1,
+    "rawSize": 9859360,
+    "sha256": "759426341afce5739de2e90a2a7876252ba743d84a728b8a580667c95879b1d8",
+    "pkgFile": "watch-ui-nor-26122117-75942634.hbfw",
+    "pkgSize": 2026304,
+    "pkgSha256": "cf3eedac02d1a341ff6a3c2908af2e11c58f23fcf78f56e87008aceefcb21125"
+  },
   "policy": {
     "allowDowngrade": false,
     "minAppVersion": "0.8.22",
