@@ -1,18 +1,18 @@
 {
   "schema": 1,
   "channel": "stable",
-  "publishedAt": "2026-12-21T10:16:58Z",
-  "releaseSeq": 64,
-  "tag": "fw-v0.27.2",
-  "notes": "0.27.2：运动 3·2·1 倒计时与预录“3, 2, 1, go”语音对齐；App 镜像与 UI 资源包（26122117）都保持可升级。\n\n* COUNT_STEP_MS 从 1000 ms 改为 750 ms，3/2/1 动画约 2.25 s，与 2.268 s 的 WVOX start 片段对齐；数字弹入动画 COUNT_POP_MS 按比例 900 → 675 ms。\n* App 镜像 0.27.2 基于 0.27.1：包含 16 段中英预录语音（WVOX）触发逻辑、进入心率页播放 hr_start/hr_result 的触摸修复、闹钟 alarm_set、运动 summary 等全部 TTS 改动。\n* manifest 仍携带 UI 资源包（uiBuildId 26122117，含 WVOX 129,740 B 与最新字模/界面），旧版本手表/手机检查更新时会同时升级 App 与 UI。\n* 版本 0.27.2，mp.ini Version=0.27.2.0 / OtaVersion=32。",
+  "publishedAt": "2026-12-23T03:42:48Z",
+  "releaseSeq": 65,
+  "tag": "fw-v0.27.3",
+  "notes": "0.27.3：回退 12-21 的 ITCM 重定位扩容（排查 0.27.2 长测频繁重启），并新增 flash 后台工作观测日志；App 镜像与 UI 资源包（26122117）均可升级。\n\n* 回退 ITCM 扩容：soc/rtl87x3g/CMakeLists.txt 去掉 timeout/timeslicing/timer/sched/work/gpio_rtl87x3g 的 relocate（只保留 cortex_m_systick.c），app_power/CMakeLists.txt 去掉 app_supervisor.cpp / app_power_off.c 的 relocate；ITCM 回到 25.8 KB（与 0.25.28 一致）。0.27.2 长测 39 h 重启 17 次（3 次 poll signal fault + 14 次 sys_patch RXI300 崩溃），0.25.28 同板 46 h 仅 1 次。\n* 新增 flash 后台工作观测日志：\n  - kernel/idle.c 计时 SDK 的 flash_nor_remaining_work_check_in_idle() / ftl_garbage_collect_check_in_idle()，超过 500 us 统计 busy 次数与最大耗时；\n  - isr_wrapper / sys_clock_isr 统计 flash_nor_erase_suspend_check() 命中（中断遇到 NOR 擦写）；\n  - rtk 串口日志每分钟 `[flash] susp sys=.. oth=.. idle busy=.. max=.. us`，手机 airlog 每分钟 EVT 行及 STAT 字段 fs=<sys>/<oth> fb=<busy> fm=<max us>。\n* 版本 0.27.3，mp.ini Version=0.27.3.0 / OtaVersion=33；UI 资源包未变（uiBuildId 26122117）。",
   "app": {
-    "version": "0.27.2",
+    "version": "0.27.3",
     "imageId": "0x2793",
-    "rawSize": 1162096,
-    "sha256": "208d9c4ae51b2b07a71b1e6bec3843077a96076f56a50a170eb764faf538a97e",
-    "pkgFile": "app-bank0-0.27.2-208d9c4a.hbfw",
-    "pkgSize": 603208,
-    "pkgSha256": "462a062c1786d95eadd65870f0f7913a19b71472aa7492993975927f23aecb6e"
+    "rawSize": 1160216,
+    "sha256": "2fc59cd76956c6af65b93a29c01593989c3c859b410bb53df919ddbc9f2bf78c",
+    "pkgFile": "app-bank0-0.27.3-2fc59cd7.hbfw",
+    "pkgSize": 602260,
+    "pkgSha256": "e596eb7e86e7072649197277f8320d29244d7ceda21adedbf68f09294ca259e4"
   },
   "ui": {
     "uiBuildId": 26122117,
@@ -21,7 +21,7 @@
     "sha256": "759426341afce5739de2e90a2a7876252ba743d84a728b8a580667c95879b1d8",
     "pkgFile": "watch-ui-nor-26122117-75942634.hbfw",
     "pkgSize": 2026304,
-    "pkgSha256": "2da0d9c078dfd7dd6116ba918abdb0ca6c70590ea2df91fbfab76af238bf144b"
+    "pkgSha256": "07f6f3f2d10026775a2bbd21a6802f235cb13c7af0d397ee54a5734b2dd85eb3"
   },
   "policy": {
     "allowDowngrade": false,
